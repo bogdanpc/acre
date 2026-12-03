@@ -49,13 +49,10 @@ jobs:
       - name: Build and test
         run: mvn -B --no-transfer-progress verify
 
-      - name: Make a fixed-name copy for JBang
-        run: cp target/acre-${{ steps.version.outputs.version }}.jar target/acre.jar
-
       - name: Attest the jar
         uses: actions/attest-build-provenance@v3
         with:
-          subject-path: target/acre-${{ steps.version.outputs.version }}.jar
+          subject-path: target/acre.jar
 
       - name: Release
         run: mvn -B --no-transfer-progress jreleaser:full-release -Dgithub.owner=${{ github.repository_owner }}

@@ -30,10 +30,10 @@ jbang app install acre@bogdanpc/acre
 acre
 ```
 
-Or download `acre-<version>.jar` from the [releases page](https://github.com/bogdanpc/acre/releases) and run it:
+Or download `acre.jar` from the [releases page](https://github.com/bogdanpc/acre/releases) and run it:
 
 ```
-java -jar acre-<version>.jar
+java -jar acre.jar
 ```
 
 ## Keys
@@ -60,7 +60,7 @@ java -jar acre-<version>.jar
 git clone https://github.com/bogdanpc/acre.git
 cd acre
 mvn verify
-java -jar target/acre-*.jar
+java -jar target/acre.jar
 ```
 
 ## How this was built
