@@ -6,6 +6,9 @@ import dev.tamboui.tui.bindings.Bindings;
 import dev.tamboui.tui.bindings.InputTrigger;
 import dev.tamboui.tui.bindings.KeyTrigger;
 
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 public final class KeyBindings {
 
     public static final int MAX_TABS = 9;
@@ -31,15 +34,18 @@ public final class KeyBindings {
     }
 
     public static String key(String action) {
-        return BINDINGS.triggersFor(action).stream()
-                .findFirst()
-                .map(InputTrigger::describe)
-                .orElse("");
+        return shown(action).findFirst().orElse("");
     }
 
     /// Key bound to `action`, e.g. "r, R". Empty when none.
     public static String keys(String action) {
-        return BINDINGS.describeBindings(action);
+        return shown(action).collect(Collectors.joining(", "));
+    }
+
+    private static Stream<String> shown(String action) {
+        return BINDINGS.triggersFor(action).stream()
+                .map(InputTrigger::describe)
+                .filter(key -> !key.startsWith("KP_"));
     }
 
     public static String selectTab(int number) {
