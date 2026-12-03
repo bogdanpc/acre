@@ -2,6 +2,7 @@ package dev.images;
 
 import dev.tamboui.style.Color;
 import dev.tamboui.style.Style;
+import dev.tamboui.text.CharWidth;
 import dev.tamboui.text.Line;
 import dev.tamboui.text.Span;
 import dev.tamboui.text.Text;
@@ -125,8 +126,8 @@ public final class ImageDetailView {
 
     static int columnWidth(String heading, List<ImageUse> uses, Function<ImageUse, String> cell) {
         var widest = uses.stream()
-                .map(use -> Format.valueOrPlaceholder(cell.apply(use)).length())
-                .reduce(heading.length(), Math::max);
+                .map(use -> CharWidth.of(Format.valueOrPlaceholder(cell.apply(use))))
+                .reduce(CharWidth.of(heading), Math::max);
         return Math.min(widest, COLUMN_CEILING) + COLUMN_GUTTER;
     }
 

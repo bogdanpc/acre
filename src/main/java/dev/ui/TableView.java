@@ -126,7 +126,7 @@ public class TableView<T> {
     private Element failure(String message) {
         return Toolkit.panel(title(), Toolkit.column(
                 Toolkit.text("Cannot reach Apple Container.").red(),
-                Toolkit.text(oneLine(message)).red().dim(),
+                Toolkit.text(Format.oneLine(message, MAX_FAILURE_WIDTH)).red().dim(),
                 Toolkit.text("Check it is running, then press r to reload.").dim())).rounded();
     }
 
@@ -138,11 +138,6 @@ public class TableView<T> {
 
         return Toolkit.dock()
                 .center(table)
-                .bottom(Toolkit.text(oneLine(message)).red(), Toolkit.length(1));
-    }
-
-    private static String oneLine(String message) {
-        var flat = message.replace('\n', ' ').replace('\r', ' ').strip();
-        return flat.length() <= MAX_FAILURE_WIDTH ? flat : flat.substring(0, MAX_FAILURE_WIDTH - 1) + "…";
+                .bottom(Toolkit.text(Format.oneLine(message, MAX_FAILURE_WIDTH)).red(), Toolkit.length(1));
     }
 }

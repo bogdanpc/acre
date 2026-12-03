@@ -11,6 +11,7 @@ import dev.tamboui.toolkit.elements.ListElement;
 import dev.tamboui.widgets.common.ScrollBarPolicy;
 import dev.tamboui.tui.event.KeyCode;
 import dev.tamboui.tui.event.KeyEvent;
+import dev.ui.Format;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -59,7 +60,7 @@ public final class LogsView {
         if (failure != null) {
             return column(
                     text("Cannot read the logs.").red(),
-                    text(oneLine(failure)).dim());
+                    text(Format.oneLine(failure, MAX_FAILURE_WIDTH)).dim());
         }
         var rows = controller.lines();
         if (rows.isEmpty()) {
@@ -97,8 +98,4 @@ public final class LogsView {
         return text(HINTS).dim().length(1);
     }
 
-    private static String oneLine(String message) {
-        var flat = message.replace('\n', ' ').replace('\r', ' ').strip();
-        return flat.length() <= MAX_FAILURE_WIDTH ? flat : flat.substring(0, MAX_FAILURE_WIDTH - 1) + "…";
-    }
 }

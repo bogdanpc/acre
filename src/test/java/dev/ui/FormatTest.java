@@ -1,5 +1,6 @@
 package dev.ui;
 
+import dev.tamboui.text.CharWidth;
 import org.junit.jupiter.api.Test;
 
 import java.time.ZoneId;
@@ -38,5 +39,18 @@ class FormatTest {
         assertEquals("-", Format.valueOrPlaceholder(null));
         assertEquals("-", Format.valueOrPlaceholder(" "));
         assertEquals("value", Format.valueOrPlaceholder("value"));
+    }
+
+    @Test
+    void oneLineFlattensLineBreaks() {
+        assertEquals("pull failed: denied", Format.oneLine("pull failed:\ndenied\r\n", 80));
+    }
+
+    @Test
+    void oneLineTruncatesByTerminalCellsNotCharacters() {
+        var line = Format.oneLine("deploy ⚡⚡⚡⚡ now", 10);
+
+        assertEquals("deploy ⚡…", line);
+        assertEquals(10, CharWidth.of(line));
     }
 }

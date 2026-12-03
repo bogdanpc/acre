@@ -32,4 +32,12 @@ class ImageDetailViewTest {
 
         assertEquals(50, ImageDetailView.columnWidth("CONTAINER", uses, ImageUse::container));
     }
+
+    @Test
+    void measuresEmojiInTerminalCells() {
+        var uses = List.of(new ImageUse("web-⭐⭐⭐-cache", "-", "-"));
+
+        assertEquals("web--cache".length() + 3 * 2 + 2,
+                ImageDetailView.columnWidth("CONTAINER", uses, ImageUse::container));
+    }
 }

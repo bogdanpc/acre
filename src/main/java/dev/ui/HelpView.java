@@ -4,6 +4,7 @@ import static dev.tamboui.toolkit.Toolkit.dialog;
 import static dev.tamboui.toolkit.Toolkit.markupText;
 
 import dev.tamboui.style.Color;
+import dev.tamboui.text.CharWidth;
 import dev.tamboui.toolkit.element.Element;
 import dev.tamboui.tui.bindings.Actions;
 
@@ -70,7 +71,7 @@ public final class HelpView {
 
     private static void entry(StringBuilder out, String key, String action) {
         out.append("  ")
-                .append(KEY_OPEN).append(escape(key)).append("[/]").repeat(" ", Math.max(1, KEY_WIDTH - key.length()))
+                .append(KEY_OPEN).append(escape(key)).append("[/]").repeat(" ", Math.max(1, KEY_WIDTH - CharWidth.of(key)))
                 .append(action)
                 .append('\n');
     }
@@ -90,7 +91,7 @@ public final class HelpView {
         int longest = 0;
         for (String line : markup.split("\n", -1)) {
             String plain = line.replaceAll("\\[[^]]*]", "").replace("\\\\", "\\");
-            longest = Math.max(longest, plain.length());
+            longest = Math.max(longest, CharWidth.of(plain));
         }
         return longest;
     }
